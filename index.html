@@ -117,6 +117,8 @@ nav .btn{min-height:42px;padding:0 20px;font-size:14px}
 .sw i{width:20px;height:20px;border-radius:50%;border:1px solid #ffffff2e}
 .link{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:500;padding-bottom:4px;background:linear-gradient(var(--em),var(--em)) 0 100%/0 1px no-repeat;border-bottom:1px solid #ffffff30;transition:background-size .5s}
 .link:hover{background-size:100% 1px}
+.info p.private{font-size:15px;color:var(--muted);display:flex;align-items:center;gap:10px}
+.info p.private::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--em)}
 
 /* laptop */
 .stage{perspective:1600px}
@@ -313,7 +315,7 @@ dialog button{position:fixed;top:16px;right:16px;width:48px;height:48px;border-r
       sum: 'An AI companion that lets grieving people have one last conversation with a loved one, by text or voice, over a gentle 30-day journey that ends in a guided goodbye.',
       role: 'Design, front end, back end, AI', stack: 'React, TypeScript, Node.js, Firebase, Gemini AI',
       design: 'Calm off-white, elegant serif, indigo-to-rose accent', sw: ['#faf9f7', '#1c1917', '#818cf8', '#f472b6'],
-      url: 'https://github.com/Dino0721/Rememory', dir: 'rememory',
+      url: '', dir: 'rememory',
       shots: [
         ['landing', 'Landing page', 'A calm welcome that explains the idea in a few words.'],
         ['dashboard', 'Dashboard', 'A countdown ring shows the days left, with gentle prompts to begin.'],
@@ -328,7 +330,7 @@ dialog button{position:fixed;top:16px;right:16px;width:48px;height:48px;border-r
       sum: 'A marketplace where brands post paid campaigns and verified influencers find them, apply and deliver content, from the brief to sign-off.',
       role: 'Design, front end, back end, database', stack: 'Angular, .NET Web API, C#, PostgreSQL, JWT',
       design: 'Bold dark dashboard, violet and teal accents', sw: ['#0b1120', '#1e293b', '#6366f1', '#2dd4bf'],
-      url: 'https://github.com/Dino0721/Endorlink', dir: 'enlink',
+      url: '', dir: 'enlink',
       shots: [
         ['landing', 'Landing page', 'A clear pitch to both sides, with a demo mode that needs no sign-up.'],
         ['brief', 'Creator workspace', 'Influencers browse open campaigns and read the full brief before applying.'],
@@ -405,7 +407,7 @@ dialog button{position:fixed;top:16px;right:16px;width:48px;height:48px;border-r
             <div><dt>Stack</dt><dd>${p.stack}</dd></div>
             <div><dt>Design</dt><dd><span class="sw">${p.sw.map(c => `<i style="background:${c}"></i>`).join('')}</span>${p.design}</dd></div>
           </dl>
-          <a class="link" href="${p.url}" target="_blank" rel="noopener">View the code on GitHub →</a>
+          ${p.url ? `<a class="link" href="${p.url}" target="_blank" rel="noopener">View the code on GitHub →</a>` : `<p class="private">Private codebase · walkthrough available on request</p>`}
         </div>
         <div class="gal rv" data-i="${i}">
           <div class="stage"><div class="laptop">
