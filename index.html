@@ -171,11 +171,24 @@ nav .btn{min-height:42px;padding:0 20px;font-size:14px}
 .thumbs span{display:block;font-size:12.5px;padding:7px 9px;color:var(--muted)}
 
 /* services */
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));border-top:1px solid var(--line);margin-top:clamp(40px,5vw,70px)}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:28px;border-top:1px solid var(--line);margin-top:clamp(40px,5vw,70px)}
 .svc div{padding:40px 32px 40px 0;border-bottom:1px solid var(--line);transition:background .4s}
 .svc h3{font-size:clamp(30px,2.6vw,38px);margin-bottom:16px}
 .svc p{color:var(--muted)}
 .svc svg{width:30px;height:30px;color:var(--em);margin-bottom:28px}
+.media-svc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(30px,5vw,80px);align-items:center;padding:clamp(40px,5vw,64px) 0;border-bottom:1px solid var(--line)}
+.media-svc .new{display:inline-block;font-size:12.5px;font-weight:500;color:#0a1410;background:var(--em);padding:3px 10px;border-radius:999px;margin-bottom:18px}
+.media-svc h3{margin-bottom:18px}
+.media-svc p{color:var(--muted)}
+.media-svc ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
+.media-svc li{display:flex;gap:12px;align-items:baseline}
+.media-svc li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--em);transform:translateY(-2px)}
+.media-svc figure{margin:0;position:relative;border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:#000;box-shadow:0 40px 80px -30px #000}
+.media-svc figure img,.media-svc figure video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media-svc figcaption{position:absolute;left:14px;bottom:14px;font-size:12.5px;padding:5px 12px;border-radius:999px;background:#0a1410cc;backdrop-filter:blur(8px);color:var(--ivory)}
+@media(max-width:1060px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.svc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.media-svc{grid-template-columns:minmax(0,1fr)}}
 
 /* process */
 .proc{background:var(--bg2)}
@@ -297,6 +310,24 @@ dialog button{position:fixed;top:16px;right:16px;width:48px;height:48px;border-r
   <div class="wrap">
     <div class="rv"><div class="eyebrow">Services</div><h2>What I can build <em>for you</em>.</h2></div>
     <div class="svc" id="svc"></div>
+    <div class="media-svc rv">
+      <div>
+        <span class="new">New</span>
+        <h3>AI video & <em>image</em> creation</h3>
+        <p class="lead">Cinematic videos and premium visuals made with the newest generative AI tools, including Higgsfield. Ideal for launches, ads, social media and websites, at a fraction of the cost of a photo shoot.</p>
+        <ul>
+          <li>Short cinematic and looping videos for websites and social media</li>
+          <li>Product shots, mood images and brand visuals</li>
+          <li>Ad creatives in every size, from Reels and TikTok to banners</li>
+          <li>Built straight into your website or app, ready to use</li>
+        </ul>
+      </div>
+      <figure>
+        <img src="images/mood/hero.webp" alt="" loading="lazy">
+        <video id="svcv" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <figcaption>Made with Higgsfield for this website</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -513,6 +544,13 @@ dialog button{position:fixed;top:16px;right:16px;width:48px;height:48px;border-r
     });
   };
   startVideo();
+
+  // services example video: loads only when scrolled near, plays only while visible
+  const sv = $('svcv');
+  if (!calm) new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { if (!sv.src) sv.src = 'images/mood/hero.mp4'; sv.play().catch(() => {}); }
+    else if (sv.src) sv.pause();
+  }, { rootMargin: '200px' }).observe(sv);
 
   // galleries: autoplay, thumbs, lightbox, tilt
   for (const g of document.querySelectorAll('.gal')) {
